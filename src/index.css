@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-dark-midnight: #050510;
+  --color-accent-red: #ff4b2b;
+  --color-accent-pink: #ff416c;
+  --color-success-green: #4ade80;
+  --color-viral-gold: #ffb347;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+  
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-md border border-white/5 rounded-xl;
+  }
+
+  .accent-gradient {
+    @apply bg-linear-to-br from-[#ff4b2b] to-[#ff416c];
+  }
+
+  .btn-accent {
+    @apply bg-linear-to-br from-[#ff4b2b] to-[#ff416c] text-white font-bold rounded-xl transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:scale-100;
+  }
+  
+  .tag-label {
+    @apply bg-white/10 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/5 text-white/80;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-dark-midnight text-white antialiased;
+  }
+}
+
+/* Custom selection */
+::selection {
+  background-color: #ff4b2b;
+  color: white;
+}
+
+/* Background Gradients */
+.bg-mesh {
+  background: radial-gradient(circle at 20% 20%, #2a1b3d 0, transparent 40%),
+              radial-gradient(circle at 80% 80%, #1b3d3d 0, transparent 40%),
+              radial-gradient(circle at 50% 50%, #050510 0, transparent 100%);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
